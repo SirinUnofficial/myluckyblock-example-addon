@@ -1,0 +1,219 @@
+{
+    "name": "Example Lucky Block - Lucky Rewards",
+    "version": "1.0",
+    "info": "Lucky events that show mob, effect, sound, and particle variants.",
+    "dependencies": [
+        {
+            "mod_id": "minecraft",
+            "version_range": "[26.3,99.0)"
+        }
+    ],
+    "random_events": [
+        {
+            "id": 1,
+            "steps": [
+                {
+                    "action": "spawn_mobs",
+                    "spec": [
+                        {
+                            "id": "minecraft:villager",
+                            "num": 1,
+                            "name": "exampleluckyblock.example18",
+                            "name_visible": true,
+                            "randomize": false,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:zombie",
+                            "is_baby": true,
+                            "num": 1,
+                            "name": "exampleluckyblock.example19",
+                            "name_visible": true,
+                            "randomize": false,
+                            "nbt": "{NoAI:1b}",
+                            "pos": {
+                                "offset": {
+                                    "x": 1,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "steps": [
+                {
+                    "action": "spawn_mobs",
+                    "spec": [
+                        {
+                            "id": "minecraft:pig",
+                            "name": "exampleluckyblock.example20",
+                            "name_visible": true,
+                            "passengers": [
+                                {
+                                    "id": "minecraft:pig",
+                                    "passengers": [
+                                        {
+                                            "id": "minecraft:villager",
+                                            "name": "exampleluckyblock.example21",
+                                            "name_visible": true,
+                                            "randomize": true
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "steps": [
+                {
+                    "action": "spawn_mobs",
+                    "spec": [
+                        {
+                            "id": "minecraft:chicken",
+                            "use_random": true,
+                            "random_num": {
+                                "min": 2,
+                                "max": 4
+                            },
+                            "velocity": {
+                                "x": 0,
+                                "y": 0.4,
+                                "z": 0
+                            },
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                },
+                                "spread": {
+                                    "x": 1,
+                                    "y": 0,
+                                    "z": 1
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "steps": [
+                {
+                    "action": "add_particles",
+                    "spec": [
+                        {
+                            "id": "minecraft:heart",
+                            "count": 16,
+                            "delta": {
+                                "x": 0.5,
+                                "y": 0.5,
+                                "z": 0.5
+                            },
+                            "speed": 0.01,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 2,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:happy_villager",
+                            "count": 24,
+                            "delta": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1.0
+                            },
+                            "speed": 0.02
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "steps": [
+                {
+                    "action": "play_sounds",
+                    "spec": [
+                        {
+                            "id": "minecraft:entity.player.levelup",
+                            "playback_target": "player",
+                            "volume": 1.0,
+                            "pitch": 1.0,
+                            "sound_category": "player"
+                        },
+                        {
+                            "id": "minecraft:ui.toast.challenge_complete",
+                            "playback_target": "player",
+                            "sound_category": "ui"
+                        },
+                        {
+                            "id": "minecraft:block.note_block.pling",
+                            "playback_target": "world",
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            },
+                            "volume": 0.8,
+                            "pitch": 1.2,
+                            "sound_category": "blocks"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "steps": [
+                {
+                    "action": "give_potion_effects",
+                    "spec": [
+                        {
+                            "id": "minecraft:speed",
+                            "duration": 600,
+                            "amplifier": 1
+                        },
+                        {
+                            "id": "minecraft:regeneration",
+                            "duration": 200,
+                            "amplifier": 1
+                        },
+                        {
+                            "id": "minecraft:absorption",
+                            "duration": 400,
+                            "amplifier": 2
+                        },
+                        {
+                            "id": "minecraft:luck",
+                            "duration": 1200,
+                            "amplifier": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

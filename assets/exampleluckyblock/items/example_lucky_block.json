@@ -1,0 +1,6 @@
+{
+    "model": {
+        "type": "minecraft:model",
+        "model": "exampleluckyblock:block/example_lucky_block"
+    }
+}

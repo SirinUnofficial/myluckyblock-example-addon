@@ -1,0 +1,308 @@
+{
+    "name": "Example Lucky Block - Ultra Unlucky Catastrophes",
+    "version": "1.0",
+    "info": "Ultra unlucky events that show large explosions, hordes, commands, and negative effects.",
+    "dependencies": [
+        {
+            "mod_id": "minecraft",
+            "version_range": "[26.3,99.0)"
+        }
+    ],
+    "random_events": [
+        {
+            "id": 1,
+            "steps": [
+                {
+                    "action": "create_explosions",
+                    "spec": [
+                        {
+                            "power": 6,
+                            "create_fire": false,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "power": 4,
+                            "create_fire": true,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "steps": [
+                {
+                    "action": "fall_blocks",
+                    "spec": [
+                        {
+                            "id": "minecraft:tnt",
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 8,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:tnt",
+                            "pos": {
+                                "offset": {
+                                    "x": 1,
+                                    "y": 8,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:anvil",
+                            "velocity": {
+                                "x": 0,
+                                "y": -0.2,
+                                "z": 0
+                            },
+                            "pos": {
+                                "offset": {
+                                    "x": -1,
+                                    "y": 10,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "steps": [
+                {
+                    "action": "spawn_mobs",
+                    "spec": [
+                        {
+                            "id": "minecraft:zombie",
+                            "use_random": true,
+                            "random_num": {
+                                "min": 2,
+                                "max": 4
+                            },
+                            "name": "exampleluckyblock.example24",
+                            "name_visible": true,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                },
+                                "spread": {
+                                    "x": 2,
+                                    "y": 0,
+                                    "z": 2
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:creeper",
+                            "passengers": [
+                                {
+                                    "id": "minecraft:skeleton",
+                                    "name": "exampleluckyblock.example25",
+                                    "name_visible": true
+                                }
+                            ]
+                        },
+                        {
+                            "id": "minecraft:skeleton",
+                            "num": 2,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": -2
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "steps": [
+                {
+                    "action": "give_potion_effects",
+                    "spec": [
+                        {
+                            "id": "minecraft:wither",
+                            "duration": 100,
+                            "amplifier": 1
+                        },
+                        {
+                            "id": "minecraft:slowness",
+                            "duration": 300,
+                            "amplifier": 3
+                        },
+                        {
+                            "id": "minecraft:mining_fatigue",
+                            "duration": 300,
+                            "amplifier": 2
+                        },
+                        {
+                            "id": "minecraft:levitation",
+                            "duration": 80,
+                            "amplifier": 1
+                        },
+                        {
+                            "id": "minecraft:unluck",
+                            "duration": 600,
+                            "amplifier": 4
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "steps": [
+                {
+                    "action": "display_messages",
+                    "spec": {
+                        "msg": "exampleluckyblock.example6",
+                        "overlay": true
+                    }
+                },
+                {
+                    "action": "send_messages",
+                    "spec": {
+                        "msg": "exampleluckyblock.example7"
+                    }
+                },
+                {
+                    "action": "play_sounds",
+                    "spec": [
+                        {
+                            "id": "minecraft:entity.wither.spawn",
+                            "playback_target": "player",
+                            "volume": 1.0,
+                            "pitch": 1.0,
+                            "sound_category": "hostile"
+                        },
+                        {
+                            "id": "minecraft:ambient.cave",
+                            "playback_target": "world",
+                            "volume": 1.0,
+                            "pitch": 0.5,
+                            "sound_category": "ambient"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "steps": [
+                {
+                    "action": "execute_commands",
+                    "spec": [
+                        {
+                            "command": "say [Example Lucky Block] Ultra unlucky command!"
+                        },
+                        {
+                            "command": "summon minecraft:lightning_bolt ~ ~ ~"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "steps": [
+                {
+                    "action": "place_blocks",
+                    "spec": [
+                        {
+                            "id": "minecraft:lava",
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:fire",
+                            "pos": {
+                                "offset": {
+                                    "x": 1,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:water",
+                            "pos": {
+                                "offset": {
+                                    "x": -1,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "steps": [
+                {
+                    "action": "add_particles",
+                    "spec": [
+                        {
+                            "id": "minecraft:smoke",
+                            "count": 40,
+                            "delta": {
+                                "x": 1.5,
+                                "y": 1.5,
+                                "z": 1.5
+                            },
+                            "speed": 0.05,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:explosion",
+                            "count": 10,
+                            "delta": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1.0
+                            },
+                            "speed": 0.1
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

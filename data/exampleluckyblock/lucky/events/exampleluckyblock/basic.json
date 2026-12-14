@@ -1,0 +1,286 @@
+{
+    "name": "Example Lucky Block - Common Events",
+    "version": "1.0",
+    "info": "Common events that show basic actions and simple variants.",
+    "dependencies": [
+        {
+            "mod_id": "minecraft",
+            "version_range": "[26.3,99.0)"
+        }
+    ],
+    "random_events": [
+        {
+            "id": 1,
+            "steps": [
+                {
+                    "action": "drop_items",
+                    "spec": [
+                        {
+                            "id": "minecraft:diamond",
+                            "num": 2,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:emerald",
+                            "use_random": true,
+                            "random_num": {
+                                "min": 1,
+                                "max": 4
+                            },
+                            "pos": {
+                                "spread": {
+                                    "x": 1.5,
+                                    "y": 0,
+                                    "z": 1.5
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:gold_ingot",
+                            "num": 2,
+                            "name": "exampleluckyblock.example8",
+                            "name_visible": true,
+                            "desc": "exampleluckyblock.example9",
+                            "data_components": {
+                                "minecraft:rarity": "uncommon"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "steps": [
+                {
+                    "action": "send_messages",
+                    "spec": {
+                        "msg": "exampleluckyblock.example2"
+                    }
+                },
+                {
+                    "action": "display_messages",
+                    "spec": {
+                        "msg": "exampleluckyblock.example3",
+                        "overlay": true
+                    }
+                },
+                {
+                    "action": "display_messages",
+                    "spec": {
+                        "msg": "exampleluckyblock.example4",
+                        "overlay": false
+                    }
+                },
+                {
+                    "action": "play_sounds",
+                    "spec": [
+                        {
+                            "id": "minecraft:entity.player.levelup",
+                            "playback_target": "player",
+                            "volume": 0.8,
+                            "pitch": 1.1,
+                            "sound_category": "player"
+                        },
+                        {
+                            "id": "minecraft:block.note_block.pling",
+                            "playback_target": "world",
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            },
+                            "volume": 1.0,
+                            "pitch": 1.4,
+                            "sound_category": "blocks"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "steps": [
+                {
+                    "action": "add_particles",
+                    "spec": [
+                        {
+                            "id": "minecraft:flame",
+                            "count": 12,
+                            "delta": {
+                                "x": 0.5,
+                                "y": 0.5,
+                                "z": 0.5
+                            },
+                            "speed": 0.02,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:happy_villager",
+                            "count": 8,
+                            "delta": {
+                                "x": 0.3,
+                                "y": 0.3,
+                                "z": 0.3
+                            },
+                            "speed": 0.05
+                        },
+                        {
+                            "id": "minecraft:enchant",
+                            "count": 20,
+                            "delta": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1.0
+                            },
+                            "speed": 0.1,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1.5,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "steps": [
+                {
+                    "action": "place_blocks",
+                    "spec": [
+                        {
+                            "id": "minecraft:oak_stairs",
+                            "block_state": {
+                                "facing": "north",
+                                "half": "bottom"
+                            },
+                            "pos": {
+                                "offset": {
+                                    "x": 1,
+                                    "y": 0,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:oak_stairs[facing=east]",
+                            "block_state": "half=top",
+                            "pos": {
+                                "offset": {
+                                    "x": -1,
+                                    "y": 0,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "exampleluckyblock:example_lucky_block",
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            },
+                            "data_components": {
+                                "minecraft:block_entity_data": {
+                                    "tag": {
+                                        "lucky_value": 100,
+                                        "is_limited_outcomes": true,
+                                        "limited_outcomes": [
+                                            "exampleluckyblock:ultra_luck/treasures#1"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "steps": [
+                {
+                    "action": "place_chests",
+                    "spec": [
+                        {
+                            "loot_table_id": "minecraft:chests/simple_dungeon",
+                            "seed": 12345,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "chest_id": "minecraft:barrel",
+                            "loot_table_id": "minecraft:chests/abandoned_mineshaft",
+                            "pos": {
+                                "offset": {
+                                    "x": 1,
+                                    "y": 0,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "steps": [
+                {
+                    "action": "give_potion_effects",
+                    "spec": {
+                        "id": "minecraft:speed",
+                        "amplifier": 0,
+                        "duration": 200
+                    }
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "steps": [
+                {
+                    "action": "spawn_mobs",
+                    "spec": {
+                        "id": "minecraft:pig",
+                        "num": 1,
+                        "name": "exampleluckyblock.example17",
+                        "name_visible": true,
+                        "pos": {
+                            "offset": {
+                                "x": 0,
+                                "y": 1,
+                                "z": 0
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

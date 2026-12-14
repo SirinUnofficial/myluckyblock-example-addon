@@ -1,0 +1,10 @@
+{
+    "id": "exampleluckyblock:example_lucky_block",
+    "event_pack_group_name": "exampleluckyblock",
+    "properties": {
+        "strength": 0.5,
+        "explosion_resistance": 5000000.0
+    },
+    "supports_luck_modifiers": true,
+    "allows_lucky_value": true
+}

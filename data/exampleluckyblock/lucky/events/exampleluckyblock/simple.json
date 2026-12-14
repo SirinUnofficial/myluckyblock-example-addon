@@ -1,0 +1,140 @@
+{
+    "name": "Example Lucky Block - Simple Actions",
+    "version": "1.0",
+    "info": "Minimal action examples using the shortest valid fields.",
+    "dependencies": [
+        {
+            "mod_id": "minecraft",
+            "version_range": "[26.3,99.0)"
+        }
+    ],
+    "random_events": [
+        {
+            "id": 1,
+            "steps": [
+                {
+                    "action": "drop_items",
+                    "spec": {
+                        "id": "minecraft:apple",
+                        "num": 2
+                    }
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "steps": [
+                {
+                    "action": "place_blocks",
+                    "spec": {
+                        "id": "minecraft:oak_planks",
+                        "pos": {
+                            "offset": {
+                                "x": 0,
+                                "y": 1,
+                                "z": 0
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "steps": [
+                {
+                    "action": "place_chests",
+                    "spec": {
+                        "loot_table_id": "minecraft:chests/simple_dungeon"
+                    }
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "steps": [
+                {
+                    "action": "give_potion_effects",
+                    "spec": {
+                        "id": "minecraft:speed",
+                        "duration": 200
+                    }
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "steps": [
+                {
+                    "action": "spawn_mobs",
+                    "spec": {
+                        "id": "minecraft:pig",
+                        "num": 2
+                    }
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "steps": [
+                {
+                    "action": "send_messages",
+                    "spec": {
+                        "msg": "A simple example message."
+                    }
+                },
+                {
+                    "action": "display_messages",
+                    "spec": {
+                        "msg": "A simple action bar message."
+                    }
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "steps": [
+                {
+                    "action": "add_particles",
+                    "spec": {
+                        "id": "minecraft:flame",
+                        "count": 10
+                    }
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "steps": [
+                {
+                    "action": "play_sounds",
+                    "spec": {
+                        "id": "minecraft:entity.player.levelup"
+                    }
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "steps": [
+                {
+                    "action": "create_explosions",
+                    "spec": {
+                        "power": 2
+                    }
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "steps": [
+                {
+                    "action": "execute_commands",
+                    "spec": {
+                        "command": "say Hello from a simple example action!"
+                    }
+                }
+            ]
+        }
+    ]
+}

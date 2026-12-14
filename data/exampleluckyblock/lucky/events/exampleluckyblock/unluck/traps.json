@@ -1,0 +1,232 @@
+{
+    "name": "Example Lucky Block - Unlucky Traps",
+    "version": "1.0",
+    "info": "Unlucky events that show explosions, falling blocks, traps, and hostile mobs.",
+    "dependencies": [
+        {
+            "mod_id": "minecraft",
+            "version_range": "[26.3,99.0)"
+        }
+    ],
+    "random_events": [
+        {
+            "id": 1,
+            "steps": [
+                {
+                    "action": "create_explosions",
+                    "spec": [
+                        {
+                            "power": 2,
+                            "create_fire": false,
+                            "pos": {
+                                "offset": {
+                                    "x": 1,
+                                    "y": 0,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "power": 2,
+                            "create_fire": true,
+                            "pos": {
+                                "offset": {
+                                    "x": -1,
+                                    "y": 0,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "steps": [
+                {
+                    "action": "fall_blocks",
+                    "spec": [
+                        {
+                            "id": "minecraft:anvil",
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 12,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:anvil",
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 13,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:sand",
+                            "velocity": {
+                                "x": 0.2,
+                                "y": 0,
+                                "z": 0
+                            },
+                            "pos": {
+                                "offset": {
+                                    "x": 1,
+                                    "y": 8,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:oak_stairs",
+                            "block_state": {
+                                "facing": "east",
+                                "half": "top"
+                            },
+                            "pos": {
+                                "offset": {
+                                    "x": -1,
+                                    "y": 10,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "steps": [
+                {
+                    "action": "place_blocks",
+                    "spec": [
+                        {
+                            "id": "minecraft:lava",
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:fire",
+                            "pos": {
+                                "offset": {
+                                    "x": 1,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:oak_stairs[facing=south]",
+                            "block_state": "half=top",
+                            "pos": {
+                                "offset": {
+                                    "x": -1,
+                                    "y": 1,
+                                    "z": 0
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "steps": [
+                {
+                    "action": "give_potion_effects",
+                    "spec": [
+                        {
+                            "id": "minecraft:slowness",
+                            "duration": 300,
+                            "amplifier": 2
+                        },
+                        {
+                            "id": "minecraft:mining_fatigue",
+                            "duration": 300,
+                            "amplifier": 1
+                        },
+                        {
+                            "id": "minecraft:poison",
+                            "duration": 100,
+                            "amplifier": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "steps": [
+                {
+                    "action": "spawn_mobs",
+                    "spec": [
+                        {
+                            "id": "minecraft:zombie",
+                            "num": 2,
+                            "name": "exampleluckyblock.example23",
+                            "name_visible": true,
+                            "pos": {
+                                "spread": {
+                                    "x": 2,
+                                    "y": 0,
+                                    "z": 2
+                                }
+                            }
+                        },
+                        {
+                            "id": "minecraft:skeleton",
+                            "num": 1,
+                            "pos": {
+                                "offset": {
+                                    "x": 0,
+                                    "y": 1,
+                                    "z": 2
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "steps": [
+                {
+                    "action": "add_particles",
+                    "spec": {
+                        "id": "minecraft:smoke",
+                        "count": 30,
+                        "delta": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "speed": 0.05
+                    }
+                },
+                {
+                    "action": "play_sounds",
+                    "spec": {
+                        "id": "minecraft:ambient.cave",
+                        "playback_target": "world",
+                        "volume": 1.0,
+                        "pitch": 0.8,
+                        "sound_category": "ambient"
+                    }
+                }
+            ]
+        }
+    ]
+}

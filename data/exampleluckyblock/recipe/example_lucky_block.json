@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "G": "minecraft:gold_ingot",
+        "D": "minecraft:diamond"
+    },
+    "pattern": [
+        "GGG",
+        "GDG",
+        "GGG"
+    ],
+    "result": {
+        "count": 1,
+        "id": "exampleluckyblock:example_lucky_block"
+    }
+}
